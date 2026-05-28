@@ -1,0 +1,30 @@
+services:
+  sensor-service:
+    build:
+      context: ./sensor_service
+      dockerfile: Dockerfile
+    container_name: sensor-service
+    expose:
+      - "8000"
+
+  rule-service:
+    build:
+      context: ./rule_service
+      dockerfile: Dockerfile
+    container_name: rule-service
+    expose:
+      - "8000"
+
+  dashboard-service:
+    build:
+      context: ./dashboard_service
+      dockerfile: Dockerfile
+    container_name: dashboard-service
+    ports:
+      - "8501:8501"
+    environment:
+      - SENSOR_SERVICE_URL=http://sensor-service:8000
+      - RULE_SERVICE_URL=http://rule-service:8000
+    depends_on:
+      - sensor-service
+      - rule-service

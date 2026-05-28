@@ -1,0 +1,18 @@
+# Python cache
+**/__pycache__/
+**/*.py[cod]
+_pycache_/
+
+# Poetry & Environments
+.venv/
+venv/
+env/
+
+# Docker build artifacts
+dist/
+build/
+*.egg-info/
+
+# System files
+.Rhistory
+.DS_Store

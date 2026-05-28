@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "fox-sensor-service"
+version = "0.1.0"
+description = "Sensor Simulator Service"
+authors = ["Akmamedow Juma <akmammedowjuma@gmail.com>"]
+packages = [{include = "sensor_service"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = "^0.30.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
